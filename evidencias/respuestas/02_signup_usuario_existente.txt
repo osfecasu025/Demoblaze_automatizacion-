@@ -1,0 +1,12 @@
+CASO: Intentar crear un usuario ya existente
+RESULTADO DE LA PRUEBA: PASÓ
+
+ENTRADA
+  Método:  POST
+  URL:     https://api.demoblaze.com/signup
+  Body:    {"username":"qa-8faaf877-ffdf-4d82-81ed-2f216666c5c5","password":"password-1797356623305"}
+
+SALIDA
+  Status:            200
+  Tiempo respuesta:  375 ms
+  Body:              {"errorMessage":"This user already exist."}

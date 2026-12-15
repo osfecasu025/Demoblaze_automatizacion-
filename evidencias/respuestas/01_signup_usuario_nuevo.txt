@@ -1,0 +1,12 @@
+CASO: Crear un usuario nuevo
+RESULTADO DE LA PRUEBA: PASÓ
+
+ENTRADA
+  Método:  POST
+  URL:     https://api.demoblaze.com/signup
+  Body:    {"username":"qa-d79cbab7-5a09-4f27-9563-cd874a1c2ddf","password":"password-1797356623305"}
+
+SALIDA
+  Status:            200
+  Tiempo respuesta:  1130 ms
+  Body:              ""

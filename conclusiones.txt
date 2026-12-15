@@ -1,0 +1,46 @@
+CONCLUSIONES Y HALLAZGOS - SERVICIOS SIGNUP Y LOGIN
+
+ENTRADAS Y SALIDAS OBSERVADAS
+Todas las peticiones son POST con cuerpo JSON: {"username": "<usuario>", "password": "<password>"}
+
+1. Crear un usuario nuevo (POST /signup)
+   Entrada: usuario único generado en la ejecución + password
+   Salida:  status 200, cuerpo vacío ""
+
+2. Intentar crear un usuario ya existente (POST /signup)
+   Entrada: usuario creado previamente + su password
+   Salida:  status 200, {"errorMessage": "This user already exist."}
+
+3. Usuario y password correctos (POST /login)
+   Entrada: usuario creado + su password
+   Salida:  status 200, "Auth_token: <token>"
+
+4. Usuario existente con password incorrecto (POST /login)
+   Entrada: usuario creado + un password distinto al registrado
+   Salida:  status 200, {"errorMessage": "Wrong password."}
+
+5. Usuario no existente (POST /login)
+   Entrada: usuario que no existe + password
+   Salida:  status 200, {"errorMessage": "User does not exist."}
+
+HALLAZGOS
+1. La API responde HTTP 200 en todos los casos, incluidos los errores. El error solo se identifica en el cuerpo.
+   Lo esperado en una API REST sería errores 400,401 etc. Por eso las pruebas validan el contenido
+   de la respuesta y no solo el status.
+2. El formato de respuesta no es uniforme: el registro exitoso devuelve un texto vacío,
+   el login exitoso un texto plano ("Auth_token: ...") y los errores un JSON.
+3. El token de autenticación es el usuario codificado en Base64 seguido de una cadena
+   numérica (por ejemplo, el token de "qa-1797352964655" decodificado es
+   "qa-17973529646551797952"). Un token predecible representa un riesgo de seguridad.
+4. Los mensajes de login diferencian "usuario no existe" de "password incorrecto". Esto
+   permite a un atacante descubrir qué usuarios están registrados (enumeración de usuarios);
+   se recomienda un mensaje genérico.
+5. La API no ofrece un servicio para eliminar usuarios, por lo que cada ejecución deja
+   usuarios de prueba creados. En un ambiente real se solicitaría un mecanismo de limpieza.
+
+DECISIONES DE DISEÑO
+- Usuarios únicos en cada ejecución (prefijo + timestamp), para que las pruebas se puedan
+  repetir sin fallar por usuarios existentes.
+- Escenarios independientes: cada uno prepara sus datos llamando a common/crear-usuario.feature,
+  por lo que se pueden ejecutar solos, en cualquier orden o en paralelo.
+- Cada caso imprime la respuesta (evidencia de la salida) y la valida con match.
