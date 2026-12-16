@@ -1,4 +1,5 @@
 PRUEBAS DE SERVICIOS REST - SIGNUP Y LOGIN
+=========================================
 
 Herramienta: Karate 1.5 (JUnit 5) + Maven
 
@@ -8,7 +9,7 @@ Herramienta: Karate 1.5 (JUnit 5) + Maven
 
 2. CLONAR EL PROYECTO
    git clone https://github.com/osfecasu025/Demoblaze_automatizacion-.git
-   cd Demoblaze_karate
+   cd Demoblaze_automatizacion-
 
 3. EJECUTAR LAS PRUEBAS
    mvn clean test
@@ -29,7 +30,16 @@ Herramienta: Karate 1.5 (JUnit 5) + Maven
      signup/signup.feature                          Casos de registro
      login/login.feature                            Casos de inicio de sesión
      common/crear-usuario.feature                   Crea un usuario reutilizable (@ignore, lo llaman los demás)
+   postman/Demoblaze-karate.postman_collection.json Colección de Postman con los mismos casos y sus tests
 
 6. CASOS CUBIERTOS
    Signup: crear un usuario nuevo / intentar crear un usuario ya existente
    Login:  usuario y password correctos / usuario existente con password incorrecto / usuario no existente
+
+7. PRUEBAS CON POSTMAN (alcance adicional)
+   Colección: postman/Demoblaze-karate.postman_collection.json
+   Contiene los mismos casos de signup y login, cada uno con sus tests (status, mensaje esperado
+   y tiempo de respuesta).
+
+   Nota: las peticiones se ejecutan en orden, porque el usuario creado en el primer signup
+   se reutiliza en los casos siguientes.
