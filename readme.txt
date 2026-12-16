@@ -7,7 +7,7 @@ Herramienta: Karate 1.5 (JUnit 5) + Maven
    - Maven 3.9 o superior (o el panel de Maven de IntelliJ IDEA)
 
 2. CLONAR EL PROYECTO
-   git clone <URL_DEL_REPOSITORIO>
+   git clone https://github.com/osfecasu025/Demoblaze_automatizacion-.git
    cd Demoblaze_karate
 
 3. EJECUTAR LAS PRUEBAS
